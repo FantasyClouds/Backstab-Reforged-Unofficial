@@ -1,0 +1,13 @@
+{
+  "item.backstabreforged.wood_dagger": "木匕首",
+  "item.backstabreforged.stone_dagger": "石匕首",
+  "item.backstabreforged.iron_dagger": "铁匕首",
+  "item.backstabreforged.gold_dagger": "金匕首",
+  "item.backstabreforged.diamond_dagger": "钻石匕首",
+  "item.backstabreforged.netherite_dagger": "下界合金匕首",
+
+  "death.attack.backstab": "%1$s被%2$s刺杀",
+  "death.attack.backstab.item": "%1$s被%2$s用%3$s刺杀",
+
+  "attribute.backstabreforged.backstab_damage": "背刺伤害"
+}

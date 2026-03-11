@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "backstabreforged:wood_dagger",
+    "backstabreforged:stone_dagger",
+    "backstabreforged:iron_dagger",
+    "backstabreforged:gold_dagger",
+    "backstabreforged:diamond_dagger",
+    "backstabreforged:netherite_dagger"
+  ]
+}

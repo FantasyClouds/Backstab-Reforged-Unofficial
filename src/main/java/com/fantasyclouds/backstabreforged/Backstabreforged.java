@@ -4,6 +4,7 @@ import com.fantasyclouds.backstabreforged.capabilities.IBackstab;
 import com.fantasyclouds.backstabreforged.config.Config;
 import com.fantasyclouds.backstabreforged.events.AttackEventHandler;
 import com.fantasyclouds.backstabreforged.events.CapabilityEventHandler;
+import com.fantasyclouds.backstabreforged.init.BackstabMobEffect;
 import com.fantasyclouds.backstabreforged.items.BackstabItems;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.CreativeModeTabs;
@@ -21,15 +22,20 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.common.capabilities.RegisterCapabilitiesEvent;
+import org.apache.logging.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+
 
 @Mod("backstabreforged")
 public class Backstabreforged {
     public static final String MODID = "backstabreforged";
+    public static final Logger LOGGER = LogManager.getLogger(Backstabreforged.class);
 
     public Backstabreforged() {
         IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
 
         BackstabItems.ITEMS.register(modEventBus);
+        BackstabMobEffect.REGISTRY.register(FMLJavaModLoadingContext.get().getModEventBus());
 
         modEventBus.addListener(this::addCreative);
         modEventBus.addListener(this::registerCapabilities);

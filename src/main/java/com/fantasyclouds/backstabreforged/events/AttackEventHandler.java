@@ -3,7 +3,7 @@ package com.fantasyclouds.backstabreforged.events;
 import com.fantasyclouds.backstabreforged.Backstabreforged;
 import com.fantasyclouds.backstabreforged.capabilities.ModCapabilities;
 import com.fantasyclouds.backstabreforged.config.Config;
-import com.fantasyclouds.backstabreforged.init.BackstabDamageAttribute;
+import com.fantasyclouds.backstabreforged.init.BackstabAttribute;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
@@ -17,6 +17,8 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.registries.ForgeRegistries;
 
 import java.util.Objects;
+
+import static com.fantasyclouds.backstabreforged.events.ExposedEffectEvent.exposed;
 
 @Mod.EventBusSubscriber
 public class AttackEventHandler {
@@ -53,9 +55,14 @@ public class AttackEventHandler {
 
                     isBackstabbing = true;
                     Double[] data = (Double[])Config.itemsData.getOrDefault(ForgeRegistries.ITEMS.getKey(player.getMainHandItem().getItem()).toString(), new Double[]{Config.backstabMultiplier, Config.backstabBonus});
-                    float attributeModifier = (float) (Objects.requireNonNull(player.getAttribute(BackstabDamageAttribute.BACKSTABDAMAGE.get())).getValue() / 100);
+                    float attributeModifier = (float) (Objects.requireNonNull(player.getAttribute(BackstabAttribute.BACKSTABDAMAGE.get())).getValue() / 100);
+                    float strengthDamage = (float) (Objects.requireNonNull(player.getAttribute(BackstabAttribute.BOUNSDAMAGE.get())).getValue());
 
-                    event.setAmount(event.getAmount() * data[0].floatValue() * attributeModifier + data[1].floatValue());
+                    if(Config.specBackstabVisible.get()){
+                        exposed(player, false);
+                    }
+
+                    event.setAmount(event.getAmount() * (data[0].floatValue() + strengthDamage) * attributeModifier + data[1].floatValue());
 
                     ResourceLocation soundRL = new ResourceLocation(Config.backstabSound);
                     SoundEvent sound = ForgeRegistries.SOUND_EVENTS.getValue(soundRL);

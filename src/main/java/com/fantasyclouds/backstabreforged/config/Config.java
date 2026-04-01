@@ -22,6 +22,11 @@ public class Config {
     public static final ForgeConfigSpec.ConfigValue<String> specSound;
     public static final ForgeConfigSpec.DoubleValue specVolume;
     public static final ForgeConfigSpec.DoubleValue specPitch;
+    public static final ForgeConfigSpec.IntValue specBackstabVisibleTime;
+    public static final ForgeConfigSpec.BooleanValue specBackstabVisible;
+    public static final ForgeConfigSpec.IntValue specAttackedVisibleTime;
+    public static final ForgeConfigSpec.BooleanValue specAttackedVisible;
+    public static final ForgeConfigSpec.BooleanValue specWhetherNormalAttackVisible;
     public static double backstabBonus;
     public static double backstabMultiplier;
     public static double backstabDegrees;
@@ -32,6 +37,11 @@ public class Config {
     public static String backstabSound;
     public static double backstabVolume;
     public static double backstabPitch;
+    public static int backstabBackstabVisibleTime;
+    public static boolean backstabBackstabVisible;
+    public static int backstabAttackedVisibleTime;
+    public static boolean backstabAttackedVisible;
+    public static boolean backstabWhetherNormalAttackVisible;
     public static List<String> items;
     public static final Map<String, Double[]> itemsData = new HashMap();
     public static List<String> entities;
@@ -49,6 +59,11 @@ public class Config {
         backstabSound = (String)specSound.get();
         backstabVolume = (Double)specVolume.get();
         backstabPitch = (Double)specPitch.get();
+        backstabBackstabVisibleTime = specBackstabVisibleTime.get();
+        backstabBackstabVisible = (Boolean) specBackstabVisible.get();
+        backstabAttackedVisibleTime =  specAttackedVisibleTime.get();
+        backstabAttackedVisible = (Boolean) specAttackedVisible.get();
+        backstabWhetherNormalAttackVisible = (Boolean) specWhetherNormalAttackVisible.get();
         items = (List)specItems.get();
         itemsData.clear();
         Iterator var0 = items.iterator();
@@ -89,6 +104,13 @@ public class Config {
         specSound = BUILDER.comment("Sound played when the player backstabs [Default: 'minecraft:entity.arrow.hit_player']").define("sound", "minecraft:entity.arrow.hit_player");
         specVolume = BUILDER.comment("Changes the volume of the backstab sound [Default: 0.75]").defineInRange("volume", 0.75, 0.0, 100.0);
         specPitch = BUILDER.comment("Changes the pitch of the backstab sound [Default: 0.4]").defineInRange("pitch", 0.4, 0.0, 2.0);
+        BUILDER.pop();
+        BUILDER.push("invisibility");
+        specBackstabVisibleTime = BUILDER.comment("How long the player stays visible after backstabbing [Default: 40 ticks]").defineInRange("backstab_visible_time", 40, 0, 100000);
+        specBackstabVisible = BUILDER.comment("Should the player be visible after backstabbing? [Default: true]").define("enabled_backstab_visible", true);
+        specAttackedVisibleTime = BUILDER.comment("How long the player stays visible after being attacked [Default: 80 ticks]").defineInRange("attacked_visible_time", 80, 0, 100000);
+        specAttackedVisible = BUILDER.comment("Should the player be visible after being attacked? [Default: true]").define("enabled_attacked_visible", true);
+        specWhetherNormalAttackVisible = BUILDER.comment("Should the player be visible after a normal attack? [Default: true]").define("enabled_normal_attack_visible", false);
         BUILDER.pop();
         SPEC = BUILDER.build();
     }

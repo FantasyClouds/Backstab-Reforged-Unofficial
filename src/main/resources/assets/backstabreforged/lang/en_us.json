@@ -9,5 +9,10 @@
   "death.attack.backstab": "%1$s was assassinated by %2$s",
   "death.attack.backstab.item": "%1$s was assassinated by %2$s using %3$s",
 
-  "attribute.backstabreforged.backstab_damage": "Backstab Damage"
+  "attribute.backstabreforged.backstab_damage": "Backstab Damage",
+  "effect.backstabreforged.backstab_strength": "Backstab Strength",
+  "effect.backstabreforged.exposed": "Exposed",
+
+  "attribute.backstabreforged.visible_time": "Exposed Time"
+
 }

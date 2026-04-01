@@ -9,5 +9,9 @@
   "death.attack.backstab": "%1$s被%2$s刺杀",
   "death.attack.backstab.item": "%1$s被%2$s用%3$s刺杀",
 
-  "attribute.backstabreforged.backstab_damage": "背刺伤害"
+  "attribute.backstabreforged.backstab_damage": "背刺伤害",
+  "effect.backstabreforged.backstab_strength": "背刺力量",
+  "effect.backstabreforged.exposed": "暴露",
+
+  "attribute.backstabreforged.visible_time": "暴露时间"
 }
